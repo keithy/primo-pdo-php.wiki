@@ -14,7 +14,7 @@ Selecting the "main" environment, substitute the %%PER_CLIENT%% with `$id` in al
 ... 'dir' => '/data/client_%%PER_CLIENT%%'
 ... 'name' => 'client_%%PER_CLIENT%%',
 ```
-Finally: the migrations are applied for that environment. A 'migrate' setting can specify the target migration date.
+Finally: the migrations are applied for that environment. A 'migrate' setting can specify the target migration date/number.
 ```
 ...                 'migrate' => [
                         'target' => '0001',
