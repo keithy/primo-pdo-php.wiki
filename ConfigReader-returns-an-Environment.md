@@ -1,6 +1,7 @@
-reads a Phinx configuration file in the php format.
+An "Environment" represents all of the configuration options for an instance of a database, whatever the weather. To read a Phinx configuration file in the php format, and select an environment.
 ``` 
 $reader = new ConfigReader( __DIR__.'db_credentials.php' );
+$environment = $reader->choose('production');
 ```
 ## Enhancements to the basic phinx configuration.
 
