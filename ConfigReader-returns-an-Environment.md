@@ -49,7 +49,7 @@ The following is an extract from: https://github.com/keithy/primo-pdo-php/blob/m
                     'snapshots' => [
                         'dir' => '/tmp/primo-pdo/snapshots' ] ] ],
 ```
-For all 'sqlite' based environments, this sets the default working directory and provides an alternative that can be selected by ->which('snapshots')
+For all 'sqlite' based environments, this sets the default working directory and provides an alternative that can be selected by `->which('snapshots')`
 
 
 
