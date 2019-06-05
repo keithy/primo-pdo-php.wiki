@@ -14,6 +14,13 @@ Selecting the "main" environment, substitute the %%PER_CLIENT%% with `$id` in al
 ... 'dir' => '/data/client_%%PER_CLIENT%%'
 ... 'name' => 'client_%%PER_CLIENT%%',
 ```
+Finally: the migrations are applied for that environment. A 'migrate' setting can specify the target migration date.
+```
+...                 'migrate' => [
+                        'target' => '0001',
+                        'seeders' => false
+                    ],
+```
 ### Advanced usage for fixtures:
 ```
 $test_fixture = $reader->choose('empty')->which('snapshots')->recreate()->copyTo( $reader->choose('empty') );
@@ -34,14 +41,11 @@ The additional field 'helper' refers to a PDOHelpers class, that may be used for
 
 The following is an extract from: https://github.com/keithy/primo-pdo-php/blob/master/okay/_fixtures/phinx.php
 ```
-... 'sqlite' => [
+...        'sqlite' => [
                 'dir' => '/tmp/primo-pdo/fixtures',
                 'which' => [
                     'snapshots' => [
-                        'dir' => '/tmp/primo-pdo/snapshots'
-                    ]
-                ]
-            ],
+                        'dir' => '/tmp/primo-pdo/snapshots' ] ] ],
 ```
 For all 'sqlite' based environments, this sets the default working directory and provides an alternative that can be selected by ->which('snapshots')
 
