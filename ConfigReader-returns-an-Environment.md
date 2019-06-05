@@ -27,7 +27,7 @@ $test_fixture = $reader->choose('empty')->which('snapshots')->recreate()->copyTo
 ```
 Selecting the "empty" environment, apply the optional configuration "snapshots", which changes the working directory to a cache of pre-prepared fixtures. In that folder, delete any existing database, and create a new one by applying migrations, and seeders as specified within the "empty" environment. Copy the result to overwrite the normal "empty" database, returning the result as the fixture... Oh and then we want to use the database!
 ```
-$test_fixture->pdo()->addLog( function( $sql ) {...} );
+$pdo = $test_fixture->pdo()->addLog( function( $sql ) {...} );
 ```
 ### Defaults File
 If a defaults file is referenced, then this is loaded first:
